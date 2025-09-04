@@ -1,0 +1,41 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+{% block title %}Home - My Portfolio{% endblock %}
+{% block content %}
+  <section class="hero">
+    <h2>Hello — I'm Your Name</h2>
+    <p>Full-stack web developer | Django, Python, JavaScript</p>
+  </section>
+
+  <section>
+    <h3>Featured Projects</h3>
+    <div class="projects-grid">
+      {% for p in featured %}
+        <article class="project-card">
+          {% if p.image %}
+            <img src="{{ p.image.url }}" alt="{{ p.title }}">
+          {% endif %}
+          <h4>{{ p.title }}</h4>
+          <p>{{ p.description|truncatewords:24 }}</p>
+          <p class="links">
+            {% if p.github_url %}<a href="{{ p.github_url }}" target="_blank">GitHub</a>{% endif %}
+            {% if p.live_url %} | <a href="{{ p.live_url }}" target="_blank">Live</a>{% endif %}
+          </p>
+        </article>
+      {% empty %}
+        <p>No featured projects yet. Add some from admin.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <h3>Skills</h3>
+    <ul class="skills-list">
+      {% for s in skills %}
+        <li>{{ s.name }} <span class="level">{{ s.level }}%</span></li>
+      {% empty %}
+        <li>No skills added.</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

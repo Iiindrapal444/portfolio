@@ -1,0 +1,11 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Contact - My Portfolio{% endblock %}
+{% block content %}
+  <h2>Contact Me</h2>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Send</button>
+  </form>
+  <p>Or email me at <strong>youremail@example.com</strong></p>
+{% endblock %}

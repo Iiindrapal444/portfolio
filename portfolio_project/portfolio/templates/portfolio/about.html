@@ -1,0 +1,26 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}About - My Portfolio{% endblock %}
+{% block content %}
+  <h2>About Me</h2>
+  <p>Short paragraph about yourself — your experience, what you like to build, and what you’re looking for.</p>
+
+  <h3>Experience</h3>
+  <ul>
+    {% for e in experiences %}
+      <li><strong>{{ e.role }}</strong> — {{ e.company }} ({{ e.start_date }}{% if e.end_date %} - {{ e.end_date }}{% else %} - Present{% endif %})
+        <div class="desc">{{ e.description }}</div>
+      </li>
+    {% empty %}
+      <li>No experience added.</li>
+    {% endfor %}
+  </ul>
+
+  <h3>Skills</h3>
+  <ul class="skills-list">
+    {% for s in skills %}
+      <li>{{ s.name }} — {{ s.level }}%</li>
+    {% empty %}
+      <li>No skills added.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}

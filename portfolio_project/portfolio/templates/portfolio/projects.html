@@ -1,0 +1,20 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Projects - My Portfolio{% endblock %}
+{% block content %}
+  <h2>All Projects</h2>
+  <div class="projects-grid">
+    {% for p in projects %}
+      <article class="project-card">
+        {% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.title }}">{% endif %}
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.description|truncatewords:40 }}</p>
+        <p class="links">
+          {% if p.github_url %}<a href="{{ p.github_url }}" target="_blank">GitHub</a>{% endif %}
+          {% if p.live_url %} | <a href="{{ p.live_url }}" target="_blank">Live</a>{% endif %}
+        </p>
+      </article>
+    {% empty %}
+      <p>No projects yet — add some in admin.</p>
+    {% endfor %}
+  </div>
+{% endblock %}
