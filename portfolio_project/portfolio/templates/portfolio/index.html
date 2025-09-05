@@ -3,8 +3,8 @@
 {% block title %}Home - My Portfolio{% endblock %}
 {% block content %}
   <section class="hero">
-    <h2>Hello — I'm Your Name</h2>
-    <p>Full-stack web developer | Django, Python, JavaScript</p>
+    <h2>Hello — I'm INDRAPAL CHAUDHARY</h2>
+    <p>Python Full-stack  developer | Django,Flask, Python, JavaScript</p>
   </section>
 
   <section>
@@ -23,7 +23,9 @@
           </p>
         </article>
       {% empty %}
-        <p>No featured projects yet. Add some from admin.</p>
+        <p>Restaurant_management</p>
+        <p>Education_system</p>
+        <p>Blog Application</p>
       {% endfor %}
     </div>
   </section>
@@ -34,7 +36,12 @@
       {% for s in skills %}
         <li>{{ s.name }} <span class="level">{{ s.level }}%</span></li>
       {% empty %}
-        <li>No skills added.</li>
+        <li>Python</li>
+        <li>Javascript</li>
+        <li>HTML,CSS</li>
+        <li>Mysql,Mongodb</li>
+        <li>Django,Flask</li>
+        <li>React js</li>
       {% endfor %}
     </ul>
   </section>
